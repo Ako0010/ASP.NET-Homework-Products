@@ -1,0 +1,23 @@
+﻿@page
+@model ASP_NET_03.Razer_Pages.Pages.ProductsModel
+
+@if (Model.Products.Any())
+{
+    <div class="products">
+        @foreach(var product in Model.Products.ToList())
+        {
+            <a href="/product/@product.Id" class="product-card">
+                <h4>@product.Name</h4>
+                <p>@product.Description</p>
+                <strong>@product.Price.ToString("0.00") ₼</strong>
+            </a>
+
+        }
+    </div>
+}
+else
+{
+   <div>
+       <p>No Data</p>
+   </div>
+}

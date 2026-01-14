@@ -1,0 +1,36 @@
+﻿@page "/product/{id}"
+@model ASP_NET_03.Razer_Pages.Pages.ProductDetailsModel
+
+<div class="details-card">
+    <div class="product-detail-card">
+        <h2>@Model.Product.Name</h2>
+
+        <p class="description">
+            @Model.Product.Description
+        </p>
+
+            <span class="label">Price: <span class="labell">@Model.Product.Price.ToString("0.00") ₼</span></span>
+        <hr>
+        <span class="label">Count: <span class="labell">@Model.Product.Count</span></span>
+        <hr>
+        
+        <span class="label">Available:</span>
+
+    @if (Model.Product.isAvailable)
+    {
+        <span class="status-yes">Yes</span>
+    }
+    else
+    {
+        <span class="status-no">No</span>
+    }
+    <div>
+
+    <a href="/Products" class="back-btn">← Back to Products</a>
+    </div>
+
+    </div>
+   
+
+</div>
+
